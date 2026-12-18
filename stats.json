@@ -1,0 +1,590 @@
+{
+  "sql": [
+    {
+      "query": "SELECT DISTINCT \"Launch_Site\" FROM SPACEXTABLE",
+      "columns": [
+        "Launch_Site"
+      ],
+      "rows": [
+        [
+          "CCAFS LC-40"
+        ],
+        [
+          "VAFB SLC-4E"
+        ],
+        [
+          "KSC LC-39A"
+        ],
+        [
+          "CCAFS SLC-40"
+        ]
+      ]
+    },
+    {
+      "query": "SELECT \"Date\",\"Launch_Site\",\"Booster_Version\",\"Payload\",\"PAYLOAD_MASS__KG_\" FROM SPACEXTABLE WHERE \"Launch_Site\" LIKE 'CCA%' LIMIT 5",
+      "columns": [
+        "Date",
+        "Launch_Site",
+        "Booster_Version",
+        "Payload",
+        "PAYLOAD_MASS__KG_"
+      ],
+      "rows": [
+        [
+          "2010-06-04",
+          "CCAFS LC-40",
+          "F9 v1.0  B0003",
+          "Dragon Spacecraft Qualification Unit",
+          0
+        ],
+        [
+          "2010-12-08",
+          "CCAFS LC-40",
+          "F9 v1.0  B0004",
+          "Dragon demo flight C1, two CubeSats, barrel of Brouere cheese",
+          0
+        ],
+        [
+          "2012-05-22",
+          "CCAFS LC-40",
+          "F9 v1.0  B0005",
+          "Dragon demo flight C2",
+          525
+        ],
+        [
+          "2012-10-08",
+          "CCAFS LC-40",
+          "F9 v1.0  B0006",
+          "SpaceX CRS-1",
+          500
+        ],
+        [
+          "2013-03-01",
+          "CCAFS LC-40",
+          "F9 v1.0  B0007",
+          "SpaceX CRS-2",
+          677
+        ]
+      ]
+    },
+    {
+      "query": "SELECT SUM(\"PAYLOAD_MASS__KG_\") AS Total_Payload_kg FROM SPACEXTABLE WHERE \"Customer\" = 'NASA (CRS)'",
+      "columns": [
+        "Total_Payload_kg"
+      ],
+      "rows": [
+        [
+          45596
+        ]
+      ]
+    },
+    {
+      "query": "SELECT AVG(\"PAYLOAD_MASS__KG_\") AS Average_Payload_kg FROM SPACEXTABLE WHERE \"Booster_Version\" = 'F9 v1.1'",
+      "columns": [
+        "Average_Payload_kg"
+      ],
+      "rows": [
+        [
+          2928.4
+        ]
+      ]
+    },
+    {
+      "query": "SELECT MIN(\"Date\") AS First_Ground_Landing FROM SPACEXTABLE WHERE \"Landing_Outcome\" = 'Success (ground pad)'",
+      "columns": [
+        "First_Ground_Landing"
+      ],
+      "rows": [
+        [
+          "2015-12-22"
+        ]
+      ]
+    },
+    {
+      "query": "SELECT DISTINCT \"Booster_Version\",\"PAYLOAD_MASS__KG_\" FROM SPACEXTABLE WHERE \"Landing_Outcome\" = 'Success (drone ship)' AND \"PAYLOAD_MASS__KG_\" > 4000 AND \"PAYLOAD_MASS__KG_\" < 6000",
+      "columns": [
+        "Booster_Version",
+        "PAYLOAD_MASS__KG_"
+      ],
+      "rows": [
+        [
+          "F9 FT B1022",
+          4696
+        ],
+        [
+          "F9 FT B1026",
+          4600
+        ],
+        [
+          "F9 FT  B1021.2",
+          5300
+        ],
+        [
+          "F9 FT  B1031.2",
+          5200
+        ]
+      ]
+    },
+    {
+      "query": "SELECT \"Mission_Outcome\",COUNT(*) AS Total FROM SPACEXTABLE GROUP BY \"Mission_Outcome\"",
+      "columns": [
+        "Mission_Outcome",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Failure (in flight)",
+          1
+        ],
+        [
+          "Success",
+          98
+        ],
+        [
+          "Success ",
+          1
+        ],
+        [
+          "Success (payload status unclear)",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "SELECT DISTINCT \"Booster_Version\",\"PAYLOAD_MASS__KG_\" FROM SPACEXTABLE WHERE \"PAYLOAD_MASS__KG_\" = (SELECT MAX(\"PAYLOAD_MASS__KG_\") FROM SPACEXTABLE)",
+      "columns": [
+        "Booster_Version",
+        "PAYLOAD_MASS__KG_"
+      ],
+      "rows": [
+        [
+          "F9 B5 B1048.4",
+          15600
+        ],
+        [
+          "F9 B5 B1049.4",
+          15600
+        ],
+        [
+          "F9 B5 B1051.3",
+          15600
+        ],
+        [
+          "F9 B5 B1056.4",
+          15600
+        ],
+        [
+          "F9 B5 B1048.5",
+          15600
+        ],
+        [
+          "F9 B5 B1051.4",
+          15600
+        ],
+        [
+          "F9 B5 B1049.5",
+          15600
+        ],
+        [
+          "F9 B5 B1060.2 ",
+          15600
+        ],
+        [
+          "F9 B5 B1058.3 ",
+          15600
+        ],
+        [
+          "F9 B5 B1051.6",
+          15600
+        ],
+        [
+          "F9 B5 B1060.3",
+          15600
+        ],
+        [
+          "F9 B5 B1049.7 ",
+          15600
+        ]
+      ]
+    },
+    {
+      "query": "SELECT SUBSTR(\"Date\",6,2) AS Month,\"Landing_Outcome\",\"Booster_Version\",\"Launch_Site\" FROM SPACEXTABLE WHERE SUBSTR(\"Date\",1,4)='2015' AND \"Landing_Outcome\"='Failure (drone ship)'",
+      "columns": [
+        "Month",
+        "Landing_Outcome",
+        "Booster_Version",
+        "Launch_Site"
+      ],
+      "rows": [
+        [
+          "01",
+          "Failure (drone ship)",
+          "F9 v1.1 B1012",
+          "CCAFS LC-40"
+        ],
+        [
+          "04",
+          "Failure (drone ship)",
+          "F9 v1.1 B1015",
+          "CCAFS LC-40"
+        ]
+      ]
+    },
+    {
+      "query": "SELECT \"Landing_Outcome\",COUNT(*) AS Landing_Count FROM SPACEXTABLE WHERE \"Date\" BETWEEN '2010-06-04' AND '2017-03-20' GROUP BY \"Landing_Outcome\" ORDER BY Landing_Count DESC",
+      "columns": [
+        "Landing_Outcome",
+        "Landing_Count"
+      ],
+      "rows": [
+        [
+          "No attempt",
+          10
+        ],
+        [
+          "Success (drone ship)",
+          5
+        ],
+        [
+          "Failure (drone ship)",
+          5
+        ],
+        [
+          "Success (ground pad)",
+          3
+        ],
+        [
+          "Controlled (ocean)",
+          3
+        ],
+        [
+          "Uncontrolled (ocean)",
+          2
+        ],
+        [
+          "Failure (parachute)",
+          2
+        ],
+        [
+          "Precluded (drone ship)",
+          1
+        ]
+      ]
+    }
+  ],
+  "sites": {
+    "CCAFS SLC 40": {
+      "count": 55.0,
+      "sum": 33.0,
+      "mean": 0.6
+    },
+    "KSC LC 39A": {
+      "count": 22.0,
+      "sum": 17.0,
+      "mean": 0.7727272727272727
+    },
+    "VAFB SLC 4E": {
+      "count": 13.0,
+      "sum": 10.0,
+      "mean": 0.7692307692307693
+    }
+  },
+  "orbits": {
+    "ES-L1": {
+      "count": 1.0,
+      "mean": 1.0
+    },
+    "GEO": {
+      "count": 1.0,
+      "mean": 1.0
+    },
+    "HEO": {
+      "count": 1.0,
+      "mean": 1.0
+    },
+    "SSO": {
+      "count": 5.0,
+      "mean": 1.0
+    },
+    "VLEO": {
+      "count": 14.0,
+      "mean": 0.8571428571428571
+    },
+    "LEO": {
+      "count": 7.0,
+      "mean": 0.7142857142857143
+    },
+    "PO": {
+      "count": 9.0,
+      "mean": 0.6666666666666666
+    },
+    "MEO": {
+      "count": 3.0,
+      "mean": 0.6666666666666666
+    },
+    "ISS": {
+      "count": 21.0,
+      "mean": 0.6190476190476191
+    },
+    "GTO": {
+      "count": 27.0,
+      "mean": 0.5185185185185185
+    },
+    "SO": {
+      "count": 1.0,
+      "mean": 0.0
+    }
+  },
+  "years": {
+    "2010": {
+      "count": 1.0,
+      "mean": 0.0
+    },
+    "2012": {
+      "count": 1.0,
+      "mean": 0.0
+    },
+    "2013": {
+      "count": 3.0,
+      "mean": 0.0
+    },
+    "2014": {
+      "count": 6.0,
+      "mean": 0.3333333333333333
+    },
+    "2015": {
+      "count": 6.0,
+      "mean": 0.3333333333333333
+    },
+    "2016": {
+      "count": 8.0,
+      "mean": 0.625
+    },
+    "2017": {
+      "count": 18.0,
+      "mean": 0.8333333333333334
+    },
+    "2018": {
+      "count": 18.0,
+      "mean": 0.6111111111111112
+    },
+    "2019": {
+      "count": 10.0,
+      "mean": 0.9
+    },
+    "2020": {
+      "count": 19.0,
+      "mean": 0.8421052631578947
+    }
+  },
+  "dash_sites": {
+    "KSC LC-39A": {
+      "count": 13.0,
+      "sum": 10.0,
+      "mean": 0.7692307692307693
+    },
+    "CCAFS SLC-40": {
+      "count": 7.0,
+      "sum": 3.0,
+      "mean": 0.42857142857142855
+    },
+    "VAFB SLC-4E": {
+      "count": 10.0,
+      "sum": 4.0,
+      "mean": 0.4
+    },
+    "CCAFS LC-40": {
+      "count": 26.0,
+      "sum": 7.0,
+      "mean": 0.2692307692307692
+    }
+  },
+  "boost": {
+    "B5": {
+      "count": 1.0,
+      "sum": 1.0,
+      "mean": 1.0
+    },
+    "FT": {
+      "count": 24.0,
+      "sum": 16.0,
+      "mean": 0.6666666666666666
+    },
+    "B4": {
+      "count": 11.0,
+      "sum": 6.0,
+      "mean": 0.5454545454545454
+    },
+    "v1.1": {
+      "count": 15.0,
+      "sum": 1.0,
+      "mean": 0.06666666666666667
+    },
+    "v1.0": {
+      "count": 5.0,
+      "sum": 0.0,
+      "mean": 0.0
+    }
+  },
+  "payload": {
+    "(-0.001, 1000.0]": {
+      "count": 10.0,
+      "sum": 2.0,
+      "mean": 0.2
+    },
+    "(1000.0, 2000.0]": {
+      "count": 3.0,
+      "sum": 1.0,
+      "mean": 0.3333333333333333
+    },
+    "(2000.0, 3000.0]": {
+      "count": 10.0,
+      "sum": 5.0,
+      "mean": 0.5
+    },
+    "(3000.0, 4000.0]": {
+      "count": 11.0,
+      "sum": 8.0,
+      "mean": 0.7272727272727273
+    },
+    "(4000.0, 5000.0]": {
+      "count": 8.0,
+      "sum": 3.0,
+      "mean": 0.375
+    },
+    "(5000.0, 6000.0]": {
+      "count": 5.0,
+      "sum": 2.0,
+      "mean": 0.4
+    },
+    "(6000.0, 7000.0]": {
+      "count": 4.0,
+      "sum": 0.0,
+      "mean": 0.0
+    },
+    "(9000.0, 10000.0]": {
+      "count": 5.0,
+      "sum": 3.0,
+      "mean": 0.6
+    }
+  },
+  "feature_count": 80,
+  "model_feature_count": 83,
+  "df_rows": 90,
+  "sql_rows": 101,
+  "geo_rows": 56,
+  "dash_rows": 56,
+  "payload_missing_raw": 0,
+  "landing_missing": 26,
+  "class_count": 60,
+  "static_year": "2006",
+  "models": [
+    {
+      "name": "Logistic regression",
+      "cv": 0.8464285714285713,
+      "test": 0.8333333333333334,
+      "params": {
+        "C": 0.01,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "SVM",
+      "cv": 0.8482142857142856,
+      "test": 0.8333333333333334,
+      "params": {
+        "C": 1.0,
+        "gamma": 0.03162277660168379,
+        "kernel": "sigmoid"
+      },
+      "matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "Decision tree",
+      "cv": 0.8767857142857143,
+      "test": 0.8333333333333334,
+      "params": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "min_samples_split": 10,
+        "splitter": "best"
+      },
+      "matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "KNN",
+      "cv": 0.8482142857142858,
+      "test": 0.8333333333333334,
+      "params": {
+        "algorithm": "auto",
+        "n_neighbors": 10,
+        "p": 1
+      },
+      "matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    }
+  ],
+  "test_count": 18,
+  "best": {
+    "name": "Decision tree",
+    "cv": 0.8767857142857143,
+    "test": 0.8333333333333334,
+    "params": {
+      "criterion": "gini",
+      "max_depth": 8,
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "min_samples_split": 10,
+      "splitter": "best"
+    },
+    "matrix": [
+      [
+        3,
+        3
+      ],
+      [
+        0,
+        12
+      ]
+    ]
+  }
+}
